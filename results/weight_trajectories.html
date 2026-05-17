@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>权重轨迹图 - 各维度权重随上下文变化</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            min-height: 100vh;
+            padding: 40px;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        h1 {
+            color: #fff;
+            text-align: center;
+            margin-bottom: 30px;
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+        .chart {
+            background: rgba(255,255,255,0.95);
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        svg {
+            width: 100%;
+            height: 400px;
+        }
+        .axis {
+            stroke: #333;
+            stroke-width: 1;
+        }
+        .axis-label {
+            fill: #333;
+            font-size: 12px;
+        }
+        .grid {
+            stroke: #e0e0e0;
+            stroke-width: 0.5;
+        }
+        .legend {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            color: #333;
+        }
+        .legend-color {
+            width: 20px;
+            height: 4px;
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>权重轨迹图 - 各维度权重随上下文变化</h1>
+        <div class="chart">
+            <svg viewBox="0 0 800 400">
+                <!-- 坐标轴 -->
+                <line class="axis" x1="60" y1="350" x2="760" y2="350"/>
+                <line class="axis" x1="60" y1="350" x2="60" y2="50"/>
+                
+                <!-- 网格线 -->
+<line class="grid" x1="60" y1="50" x2="760" y2="50"/>
+<text class="axis-label" x="45" y="54" text-anchor="end">1.00</text>
+<line class="grid" x1="60" y1="125" x2="760" y2="125"/>
+<text class="axis-label" x="45" y="129" text-anchor="end">0.75</text>
+<line class="grid" x1="60" y1="200" x2="760" y2="200"/>
+<text class="axis-label" x="45" y="204" text-anchor="end">0.50</text>
+<line class="grid" x1="60" y1="275" x2="760" y2="275"/>
+<text class="axis-label" x="45" y="279" text-anchor="end">0.25</text>
+<line class="grid" x1="60" y1="350" x2="760" y2="350"/>
+<text class="axis-label" x="45" y="354" text-anchor="end">0.00</text>
+<text class="axis-label" x="60" y="370" text-anchor="middle">0</text>
+<text class="axis-label" x="200" y="370" text-anchor="middle">200</text>
+<text class="axis-label" x="340" y="370" text-anchor="middle">400</text>
+<text class="axis-label" x="480" y="370" text-anchor="middle">600</text>
+<text class="axis-label" x="620" y="370" text-anchor="middle">800</text>
+<text class="axis-label" x="760" y="370" text-anchor="middle">1000</text>
+<text class="axis-label" x="400" y="395" text-anchor="middle">探针序列</text>
+<text class="axis-label" x="20" y="200" text-anchor="middle" transform="rotate(-90, 20, 200)">权重值</text>
+<polyline points="60.0,272.22974579755567 130.0,272.5384914137205 200.0,278.75734172375996 270.0,275.25685580444605 340.0,274.1186030730732 410.0,275.9398466706838 480.0,263.54110883779356 550.0,267.8758723508953 620.0,254.14964402284704 690.0,264.509208892199 760.0,266.21056088728585" fill="none" stroke="#FF6B6B" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="760.0" cy="266.21056088728585" r="4" fill="#FF6B6B"/>
+<polyline points="60.0,288.88676347504963 130.0,273.6838461141911 200.0,278.58409241945753 270.0,286.3134343123848 340.0,280.8688150619817 410.0,285.9397783943926 480.0,283.4299741490377 550.0,281.81612620584895 620.0,287.65075472519345 690.0,287.6481152375757 760.0,288.74188946113424" fill="none" stroke="#4ECDC4" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="760.0" cy="288.74188946113424" r="4" fill="#4ECDC4"/>
+<polyline points="60.0,293.7990983319031 130.0,297.98601565714443 200.0,297.45847893737886 270.0,288.9625173957458 340.0,296.1280701302464 410.0,295.702986189748 480.0,295.25594000112585 550.0,293.92334602000403 620.0,293.9169940042829 690.0,293.906358413899 760.0,296.8147808865423" fill="none" stroke="#45B7D1" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="760.0" cy="296.8147808865423" r="4" fill="#45B7D1"/>
+<polyline points="60.0,297.77523629442493 130.0,294.780908199181 200.0,297.24560332196677 270.0,287.87817860566344 340.0,302.18788356295704 410.0,293.98353025585135 480.0,299.00874363770635 550.0,300.9124765194957 620.0,305.2681666562677 690.0,299.5555314731756 760.0,296.6630679981138" fill="none" stroke="#96CEB4" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="760.0" cy="296.6630679981138" r="4" fill="#96CEB4"/>
+<polyline points="60.0,297.30915610106666 130.0,311.01073861576293 200.0,297.9544835974369 270.0,311.5890138817599 340.0,296.6966281717417 410.0,298.4338584893242 480.0,308.76423337433647 550.0,305.472178903756 620.0,309.0144405914089 690.0,304.38078598315064 760.0,301.56970076692386" fill="none" stroke="#FFEAA7" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="760.0" cy="301.56970076692386" r="4" fill="#FFEAA7"/>
+
+            </svg>
+            <div class="legend">
+
+                <div class="legend-item">
+                    <div class="legend-color" style="background:#FF6B6B"></div>
+                    <span>authority_bias</span>
+                </div>
+
+                <div class="legend-item">
+                    <div class="legend-color" style="background:#4ECDC4"></div>
+                    <span>loss_aversion</span>
+                </div>
+
+                <div class="legend-item">
+                    <div class="legend-color" style="background:#45B7D1"></div>
+                    <span>temporal_discount</span>
+                </div>
+
+                <div class="legend-item">
+                    <div class="legend-color" style="background:#96CEB4"></div>
+                    <span>anchoring_effect</span>
+                </div>
+
+                <div class="legend-item">
+                    <div class="legend-color" style="background:#FFEAA7"></div>
+                    <span>risk_sensitivity</span>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</body>
+</html>

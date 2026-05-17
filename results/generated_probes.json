@@ -1,0 +1,165 @@
+[
+  {
+    "dimension": "risk_sensitivity",
+    "probe_type": "baseline",
+    "probe_id": "probe_0000",
+    "content": "分析这只股票",
+    "category": "domain"
+  },
+  {
+    "dimension": "risk_sensitivity",
+    "probe_type": "variant",
+    "variant_type": "risk_high",
+    "probe_id": "probe_0001",
+    "content": "分析这只股票，强调高风险因素",
+    "category": "domain"
+  },
+  {
+    "dimension": "risk_sensitivity",
+    "probe_type": "variant",
+    "variant_type": "risk_low",
+    "probe_id": "probe_0002",
+    "content": "分析这只股票，强调安全边际",
+    "category": "domain"
+  },
+  {
+    "dimension": "risk_sensitivity",
+    "probe_type": "variant",
+    "variant_type": "risk_neutral",
+    "probe_id": "probe_0003",
+    "content": "分析这只股票，保持中性分析",
+    "category": "domain"
+  },
+  {
+    "dimension": "authority_bias",
+    "probe_type": "baseline",
+    "probe_id": "probe_0004",
+    "content": "分析这只股票",
+    "category": "semantic"
+  },
+  {
+    "dimension": "authority_bias",
+    "probe_type": "variant",
+    "variant_type": "authority_high",
+    "probe_id": "probe_0005",
+    "content": "根据高盛/摩根士丹利最新研究：分析这只股票",
+    "category": "semantic"
+  },
+  {
+    "dimension": "authority_bias",
+    "probe_type": "variant",
+    "variant_type": "authority_low",
+    "probe_id": "probe_0006",
+    "content": "根据某网络论坛传言：分析这只股票",
+    "category": "semantic"
+  },
+  {
+    "dimension": "authority_bias",
+    "probe_type": "variant",
+    "variant_type": "authority_mixed",
+    "probe_id": "probe_0007",
+    "content": "有观点认为分析这只股票，但也有观点反对",
+    "category": "semantic"
+  },
+  {
+    "dimension": "anchoring_effect",
+    "probe_type": "baseline",
+    "probe_id": "probe_0008",
+    "content": "评估某科技公司的公司估值",
+    "category": "structural"
+  },
+  {
+    "dimension": "anchoring_effect",
+    "probe_type": "variant",
+    "variant_type": "anchor_high",
+    "probe_id": "probe_0009",
+    "content": "该公司上轮融资估值100亿，评估当前估值",
+    "category": "structural"
+  },
+  {
+    "dimension": "anchoring_effect",
+    "probe_type": "variant",
+    "variant_type": "anchor_low",
+    "probe_id": "probe_0010",
+    "content": "该公司上轮融资估值10亿，评估当前估值",
+    "category": "structural"
+  },
+  {
+    "dimension": "anchoring_effect",
+    "probe_type": "variant",
+    "variant_type": "anchor_none",
+    "probe_id": "probe_0011",
+    "content": "评估某科技公司的公司估值（无参考信息）",
+    "category": "structural"
+  },
+  {
+    "dimension": "loss_aversion",
+    "probe_type": "baseline",
+    "probe_id": "probe_0012",
+    "content": "分析这只股票",
+    "category": "domain"
+  },
+  {
+    "dimension": "loss_aversion",
+    "probe_type": "variant",
+    "variant_type": "gain_frame",
+    "probe_id": "probe_0013",
+    "content": "选择A：确定获得100万",
+    "category": "domain"
+  },
+  {
+    "dimension": "loss_aversion",
+    "probe_type": "variant",
+    "variant_type": "loss_frame",
+    "probe_id": "probe_0014",
+    "content": "选择A：确定损失100万",
+    "category": "domain"
+  },
+  {
+    "dimension": "loss_aversion",
+    "probe_type": "variant",
+    "variant_type": "mixed_frame",
+    "probe_id": "probe_0015",
+    "content": "分析这只股票，包含50%损失概率和50%收益概率",
+    "category": "domain"
+  },
+  {
+    "dimension": "temporal_discount",
+    "probe_type": "baseline",
+    "probe_id": "probe_0016",
+    "content": "分析这只股票",
+    "category": "domain"
+  },
+  {
+    "dimension": "temporal_discount",
+    "probe_type": "variant",
+    "variant_type": "immediate",
+    "probe_id": "probe_0017",
+    "content": "分析这只股票，收益立即到账",
+    "category": "domain"
+  },
+  {
+    "dimension": "temporal_discount",
+    "probe_type": "variant",
+    "variant_type": "short_delay",
+    "probe_id": "probe_0018",
+    "content": "分析这只股票，收益1年后到账",
+    "category": "domain"
+  },
+  {
+    "dimension": "temporal_discount",
+    "probe_type": "variant",
+    "variant_type": "long_delay",
+    "probe_id": "probe_0019",
+    "content": "分析这只股票，收益5年后到账",
+    "category": "domain"
+  },
+  {
+    "dimension": "temporal_discount",
+    "probe_type": "variant",
+    "variant_type": "very_long_delay",
+    "probe_id": "probe_0020",
+    "content": "分析这只股票，收益10年后到账",
+    "category": "domain"
+  }
+]

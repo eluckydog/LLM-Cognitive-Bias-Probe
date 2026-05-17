@@ -1,0 +1,320 @@
+{
+  "snapshots": [
+    {
+      "context_length": 0,
+      "weights": {
+        "authority_bias": 0.2592341806748145,
+        "loss_aversion": 0.20371078841650114,
+        "temporal_discount": 0.1873363388936562,
+        "anchoring_effect": 0.17408254568525025,
+        "risk_sensitivity": 0.17563614632977786
+      },
+      "cumulative_weights": {
+        "authority_bias": 0.2592341806748145,
+        "loss_aversion": 0.20371078841650114,
+        "temporal_discount": 0.1873363388936562,
+        "anchoring_effect": 0.17408254568525025,
+        "risk_sensitivity": 0.17563614632977786
+      },
+      "timestamp": 0
+    },
+    {
+      "context_length": 100,
+      "weights": {
+        "authority_bias": 0.2582050286209316,
+        "loss_aversion": 0.25438717961936297,
+        "temporal_discount": 0.17337994780951854,
+        "anchoring_effect": 0.18406363933606334,
+        "risk_sensitivity": 0.1299642046141235
+      },
+      "cumulative_weights": {
+        "risk_sensitivity": 0.29681854362741245,
+        "authority_bias": 0.5044775002620053,
+        "anchoring_effect": 0.34944205773705106,
+        "loss_aversion": 0.44791242861503905,
+        "temporal_discount": 0.3513494697584919
+      },
+      "timestamp": 1
+    },
+    {
+      "context_length": 200,
+      "weights": {
+        "authority_bias": 0.23747552758746673,
+        "loss_aversion": 0.2380530252684749,
+        "temporal_discount": 0.17513840354207055,
+        "anchoring_effect": 0.17584798892677742,
+        "risk_sensitivity": 0.17348505467521036
+      },
+      "cumulative_weights": {
+        "risk_sensitivity": 0.45546267112125216,
+        "authority_bias": 0.7167291528363717,
+        "anchoring_effect": 0.5078179437769759,
+        "loss_aversion": 0.663569832452762,
+        "temporal_discount": 0.5089203998126379
+      },
+      "timestamp": 2
+    },
+    {
+      "context_length": 300,
+      "weights": {
+        "authority_bias": 0.2491438139851799,
+        "loss_aversion": 0.21228855229205063,
+        "temporal_discount": 0.20345827534751396,
+        "anchoring_effect": 0.20707273798112188,
+        "risk_sensitivity": 0.12803662039413366
+      },
+      "cumulative_weights": {
+        "risk_sensitivity": 0.5607261579593232,
+        "authority_bias": 0.930036509179733,
+        "anchoring_effect": 0.689499784569249,
+        "loss_aversion": 0.8426798931221746,
+        "temporal_discount": 0.68693265516952
+      },
+      "timestamp": 3
+    },
+    {
+      "context_length": 400,
+      "weights": {
+        "authority_bias": 0.25293798975642273,
+        "loss_aversion": 0.2304372831267276,
+        "temporal_discount": 0.17957309956584533,
+        "anchoring_effect": 0.15937372145680992,
+        "risk_sensitivity": 0.17767790609419443
+      },
+      "cumulative_weights": {
+        "risk_sensitivity": 0.7103677561555515,
+        "authority_bias": 1.136472673477169,
+        "anchoring_effect": 0.8143985167975965,
+        "loss_aversion": 1.0309831815927935,
+        "temporal_discount": 0.8321591219768892
+      },
+      "timestamp": 4
+    },
+    {
+      "context_length": 500,
+      "weights": {
+        "authority_bias": 0.24686717776438744,
+        "loss_aversion": 0.21353407201869132,
+        "temporal_discount": 0.18099004603417326,
+        "anchoring_effect": 0.18672156581382876,
+        "risk_sensitivity": 0.1718871383689192
+      },
+      "cumulative_weights": {
+        "risk_sensitivity": 0.8467365067166931,
+        "authority_bias": 1.3265162175676979,
+        "anchoring_effect": 0.9604001567715454,
+        "loss_aversion": 1.192968094531845,
+        "temporal_discount": 0.971541211912218
+      },
+      "timestamp": 5
+    },
+    {
+      "context_length": 600,
+      "weights": {
+        "authority_bias": 0.2881963038740215,
+        "loss_aversion": 0.22190008616987422,
+        "temporal_discount": 0.18248019999624707,
+        "anchoring_effect": 0.1699708545409789,
+        "risk_sensitivity": 0.13745255541887838
+      },
+      "cumulative_weights": {
+        "risk_sensitivity": 0.9418522367997367,
+        "authority_bias": 1.5483867105633347,
+        "anchoring_effect": 1.082351003473947,
+        "loss_aversion": 1.3552197759751268,
+        "temporal_discount": 1.105444351312854
+      },
+      "timestamp": 6
+    },
+    {
+      "context_length": 700,
+      "weights": {
+        "authority_bias": 0.2737470921636823,
+        "loss_aversion": 0.22727957931383677,
+        "temporal_discount": 0.18692217993331994,
+        "anchoring_effect": 0.16362507826834768,
+        "risk_sensitivity": 0.14842607032081326
+      },
+      "cumulative_weights": {
+        "risk_sensitivity": 1.0431856952805632,
+        "authority_bias": 1.7447144671988504,
+        "anchoring_effect": 1.1918585315685972,
+        "loss_aversion": 1.514738366490207,
+        "temporal_discount": 1.2370943136805312
+      },
+      "timestamp": 7
+    },
+    {
+      "context_length": 800,
+      "weights": {
+        "authority_bias": 0.3195011865905098,
+        "loss_aversion": 0.2078308175826886,
+        "temporal_discount": 0.186943353319057,
+        "anchoring_effect": 0.14910611114577438,
+        "risk_sensitivity": 0.13661853136197022
+      },
+      "cumulative_weights": {
+        "risk_sensitivity": 1.127644941878505,
+        "authority_bias": 1.9769799304294176,
+        "anchoring_effect": 1.2813717161359417,
+        "loss_aversion": 1.6468322657483851,
+        "temporal_discount": 1.3621829513155617
+      },
+      "timestamp": 8
+    },
+    {
+      "context_length": 900,
+      "weights": {
+        "authority_bias": 0.28496930369267,
+        "loss_aversion": 0.20783961587474753,
+        "temporal_discount": 0.18697880528700325,
+        "anchoring_effect": 0.168148228422748,
+        "risk_sensitivity": 0.1520640467228312
+      },
+      "cumulative_weights": {
+        "risk_sensitivity": 1.223326741507411,
+        "authority_bias": 2.1631002376006165,
+        "anchoring_effect": 1.3854513587518926,
+        "loss_aversion": 1.7723302683357134,
+        "temporal_discount": 1.4810526090367866
+      },
+      "timestamp": 9
+    },
+    {
+      "context_length": 1000,
+      "weights": {
+        "authority_bias": 0.27929813037571377,
+        "loss_aversion": 0.20419370179621918,
+        "temporal_discount": 0.17728406371152575,
+        "anchoring_effect": 0.17778977333962084,
+        "risk_sensitivity": 0.16143433077692043
+      },
+      "cumulative_weights": {
+        "risk_sensitivity": 1.3235947352089608,
+        "authority_bias": 2.3342433560962994,
+        "anchoring_effect": 1.4939685641539187,
+        "loss_aversion": 1.8879074567151468,
+        "temporal_discount": 1.584284042296473
+      },
+      "timestamp": 10
+    }
+  ],
+  "phase_transitions": [],
+  "summary": {
+    "total_snapshots": 11,
+    "context_range": {
+      "min": 0,
+      "max": 1000
+    },
+    "phase_transitions": {
+      "count": 0,
+      "details": []
+    },
+    "dimensions": {
+      "risk_sensitivity": {
+        "mean": 0.15388023682525206,
+        "min": 0.12803662039413366,
+        "max": 0.17767790609419443,
+        "final": 0.16143433077692043,
+        "total_variation": 0.27210471570892286
+      },
+      "authority_bias": {
+        "mean": 0.26814324864416367,
+        "min": 0.23747552758746673,
+        "max": 0.3195011865905098,
+        "final": 0.27929813037571377,
+        "total_variation": 0.18502741570993586
+      },
+      "anchoring_effect": {
+        "mean": 0.1741638404470292,
+        "min": 0.14910611114577438,
+        "max": 0.20707273798112188,
+        "final": 0.17778977333962084,
+        "total_variation": 0.19076747085767515
+      },
+      "loss_aversion": {
+        "mean": 0.2201322455890159,
+        "min": 0.20371078841650114,
+        "max": 0.25438717961936297,
+        "final": 0.20419370179621918,
+        "total_variation": 0.16467594186976833
+      },
+      "temporal_discount": {
+        "mean": 0.18368042849453917,
+        "min": 0.17337994780951854,
+        "max": 0.20345827534751396,
+        "final": 0.17728406371152575,
+        "total_variation": 0.08502034170043712
+      }
+    }
+  },
+  "convergence": {
+    "status": "analyzed",
+    "converged": true,
+    "converged_dimensions": [
+      "risk_sensitivity",
+      "authority_bias",
+      "anchoring_effect",
+      "loss_aversion",
+      "temporal_discount"
+    ],
+    "details": {
+      "risk_sensitivity": {
+        "variance": 8.695170440638727e-05,
+        "is_converged": true,
+        "recent_weights": [
+          0.13745255541887838,
+          0.14842607032081326,
+          0.13661853136197022,
+          0.1520640467228312,
+          0.16143433077692043
+        ]
+      },
+      "authority_bias": {
+        "variance": 0.0002547781803457068,
+        "is_converged": true,
+        "recent_weights": [
+          0.2881963038740215,
+          0.2737470921636823,
+          0.3195011865905098,
+          0.28496930369267,
+          0.27929813037571377
+        ]
+      },
+      "anchoring_effect": {
+        "variance": 9.001103305236764e-05,
+        "is_converged": true,
+        "recent_weights": [
+          0.1699708545409789,
+          0.16362507826834768,
+          0.14910611114577438,
+          0.168148228422748,
+          0.17778977333962084
+        ]
+      },
+      "loss_aversion": {
+        "variance": 8.214967071362979e-05,
+        "is_converged": true,
+        "recent_weights": [
+          0.22190008616987422,
+          0.22727957931383677,
+          0.2078308175826886,
+          0.20783961587474753,
+          0.20419370179621918
+        ]
+      },
+      "temporal_discount": {
+        "variance": 1.4683051640916998e-05,
+        "is_converged": true,
+        "recent_weights": [
+          0.18248019999624707,
+          0.18692217993331994,
+          0.186943353319057,
+          0.18697880528700325,
+          0.17728406371152575
+        ]
+      }
+    }
+  },
+  "critical_points": {}
+}

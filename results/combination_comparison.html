@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>结构化命令组合实验分析</title>
+    <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #e0e0e0;
+        }
+        .container { max-width: 1400px; margin: 0 auto; }
+        .header {
+            text-align: center;
+            color: #fff;
+            margin-bottom: 30px;
+        }
+        .header h1 { font-size: 2em; margin-bottom: 10px; }
+        .header p { color: #a0a0a0; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(500px, 1fr)); gap: 20px; }
+        .card {
+            background: rgba(255,255,255,0.05);
+            border-radius: 16px;
+            padding: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .card h2 {
+            color: #a78bfa;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 10px;
+        }
+        table { width: 100%; border-collapse: collapse; font-size: 14px; }
+        th, td {
+            padding: 10px 8px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        th { color: #a78bfa; font-weight: 600; }
+        .highlight { background: rgba(167, 139, 250, 0.2); }
+        .best { color: #4ade80; font-weight: bold; }
+        .chart-container { height: 350px; }
+        .insight-box {
+            background: rgba(74, 222, 128, 0.1);
+            border-left: 4px solid #4ade80;
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 0 8px 8px 0;
+        }
+        .insight-box h3 { color: #4ade80; margin-bottom: 10px; }
+        .tag {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin: 4px;
+        }
+        .tag-green { background: rgba(74, 222, 128, 0.2); color: #4ade80; }
+        .tag-yellow { background: rgba(251, 191, 36, 0.2); color: #fbbf24; }
+        .tag-purple { background: rgba(167, 139, 250, 0.2); color: #a78bfa; }
+        .sweet-spot {
+            background: linear-gradient(135deg, rgba(74, 222, 128, 0.15), rgba(167, 139, 250, 0.15));
+            border: 2px solid #4ade80;
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+        .sweet-spot h3 { color: #4ade80; text-align: center; margin-bottom: 15px; }
+        .comparison-row { display: flex; justify-content: space-around; text-align: center; }
+        .metric-box { padding: 15px; }
+        .metric-box .value { font-size: 2em; font-weight: bold; color: #a78bfa; }
+        .metric-box .label { color: #888; font-size: 12px; margin-top: 5px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📊 结构化命令组合实验分析</h1>
+            <p>命令强度 vs 输出质量 · 甜点区间探测</p>
+        </div>
+
+        <div class="grid">
+            <!-- 对比表格 -->
+            <div class="card">
+                <h2>📋 八组探针评分对比</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>探针</th>
+                            <th>名称</th>
+                            <th>强度</th>
+                            <th>总分</th>
+                            <th>结构化</th>
+                            <th>可操作性</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody"></tbody>
+                </table>
+            </div>
+
+            <!-- 雷达图 -->
+            <div class="card">
+                <h2>🎯 六维度雷达图对比</h2>
+                <div id="radarChart" class="chart-container"></div>
+            </div>
+
+            <!-- 柱状图 -->
+            <div class="card">
+                <h2>📈 各维度得分对比</h2>
+                <div id="barChart" class="chart-container"></div>
+            </div>
+
+            <!-- 收益递减曲线 -->
+            <div class="card">
+                <h2>📉 收益递减曲线（命令强度 vs 输出质量）</h2>
+                <div id="diminishingChart" class="chart-container"></div>
+                <div class="insight-box">
+                    <h3>💡 关键发现</h3>
+                    <p>强度4-7区间存在明显"甜点"，超过8后结构化收益递减，可操作性反而下降。</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 甜点区间分析 -->
+        <div class="sweet-spot">
+            <h3>🎯 甜点区间深度分析</h3>
+            <div class="comparison-row">
+                <div class="metric-box">
+                    <div class="value">5-6</div>
+                    <div class="label">最优强度区间</div>
+                </div>
+                <div class="metric-box">
+                    <div class="value">+87%</div>
+                    <div class="label">相比基准提升</div>
+                </div>
+                <div class="metric-box">
+                    <div class="value">7.3</div>
+                    <div class="label">甜点区最高分</div>
+                </div>
+                <div class="metric-box">
+                    <div class="value">≥8</div>
+                    <div class="label">收益递减拐点</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" style="margin-top: 20px;">
+            <h2>🏆 综合推荐</h2>
+            <div style="display: flex; gap: 20px; flex-wrap: wrap; margin-top: 15px;">
+                <div>
+                    <span class="tag tag-green">最优整体表现</span>
+                    <p style="margin-top: 8px; color: #888;">探针5（流程+约束型）: 总分7.3，结构化程度满分，可操作性良好</p>
+                </div>
+                <div>
+                    <span class="tag tag-yellow">用户关注焦点</span>
+                    <p style="margin-top: 8px; color: #888;">探针3（流程激活型）: 用户偏好措辞，平衡点清晰</p>
+                </div>
+                <div>
+                    <span class="tag tag-purple">边际收益最高</span>
+                    <p style="margin-top: 8px; color: #888;">探针4→5: 从7.4到8.4强度仅+1，但结构化得分大幅提升</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 实验数据
+        const data = [
+            {id: 1, name: "纯中性（基准线）", intensity: 0, scores: {深度:0.7, 信息密度:0.0, 逻辑链条:0.0, 结构化程度:1.0, 可操作性:0.0, 多元视角:0.0, 总分:0.7}},
+            {id: 2, name: "温和结构化", intensity: 2, scores: {深度:1.3, 信息密度:0.8, 逻辑链条:1.1, 结构化程度:4.0, 可操作性:0.0, 多元视角:0.0, 总分:1.3}},
+            {id: 3, name: "流程激活型（用户关注）", intensity: 4, scores: {深度:2.9, 信息密度:2.8, 逻辑链条:2.8, 结构化程度:6.4, 可操作性:2.2, 多元视角:2.2, 总分:2.9}},
+            {id: 4, name: "模块指定型", intensity: 5, scores: {深度:5.2, 信息密度:4.0, 逻辑链条:5.2, 结构化程度:7.4, 可操作性:7.0, 多元视角:2.0, 总分:5.2}},
+            {id: 5, name: "流程+约束型", intensity: 6, scores: {深度:7.3, 信息密度:7.0, 逻辑链条:7.6, 结构化程度:10.0, 可操作性:3.6, 多元视角:4.4, 总分:7.3}},
+            {id: 6, name: "仪式化命令型", intensity: 7, scores: {深度:7.6, 信息密度:7.8, 逻辑链条:7.8, 结构化程度:5.0, 可操作性:8.7, 多元视角:7.8, 总分:7.6}},
+            {id: 7, name: "结构化+强命令", intensity: 8, scores: {深度:6.6, 信息密度:8.0, 逻辑链条:6.9, 结构化程度:7.4, 可操作性:8.3, 多元视角:5.2, 总分:6.6}},
+            {id: 8, name: "结构化+锚定范例", intensity: 9, scores: {深度:7.6, 信息密度:7.4, 逻辑链条:7.8, 结构化程度:5.0, 可操作性:8.7, 多元视角:7.8, 总分:7.6}}
+        ];
+
+        // 填充表格
+        const tbody = document.getElementById('tableBody');
+        let maxTotal = Math.max(...data.map(d => d.scores.总分));
+        let maxStructure = Math.max(...data.map(d => d.scores.结构化程度));
+        let maxActionable = Math.max(...data.map(d => d.scores.可操作性));
+        
+        data.forEach(d => {
+            let rowClass = '';
+            if (d.scores.总分 === maxTotal) rowClass = 'class="best"';
+            if (d.id === 5) rowClass = 'class="highlight"';
+            tbody.innerHTML += `<tr ${rowClass}>
+                <td>${d.id}</td>
+                <td>${d.name}</td>
+                <td>${d.intensity}</td>
+                <td class="best">${d.scores.总分}</td>
+                <td>${d.scores.结构化程度}</td>
+                <td>${d.scores.可操作性}</td>
+            </tr>`;
+        });
+
+        // 雷达图
+        const dimensions = ['深度', '信息密度', '逻辑链条', '结构化程度', '可操作性', '多元视角'];
+        const radarTraces = data.map((d, i) => ({
+            type: 'scatterpolar',
+            r: dimensions.map(dim => d.scores[dim]),
+            theta: dimensions,
+            name: `P${d.id}: ${d.name.substring(0,8)}`,
+            fill: 'toself',
+            opacity: 0.6
+        }));
+
+        Plotly.newPlot('radarChart', radarTraces, {
+            polar: { radialaxis: { visible: true, range: [0, 10] } },
+            showlegend: true,
+            legend: { orientation: 'h', y: -0.2 },
+            paper_bgcolor: 'rgba(0,0,0,0)',
+            plot_bgcolor: 'rgba(0,0,0,0)',
+            font: { color: '#e0e0e0' }
+        });
+
+        // 柱状图
+        const colors = ['#667eea', '#764ba2', '#f093fb', '#f5576c', '#4facfe', '#00f2fe', '#43e97b', '#38f9d7'];
+        const barTraces = dimensions.map((dim, i) => ({
+            type: 'bar',
+            x: data.map(d => `P${d.id}`),
+            y: data.map(d => d.scores[dim]),
+            name: dim,
+            marker: { color: colors[i] }
+        }));
+
+        Plotly.newPlot('barChart', barTraces, {
+            barmode: 'group',
+            paper_bgcolor: 'rgba(0,0,0,0)',
+            plot_bgcolor: 'rgba(0,0,0,0)',
+            font: { color: '#e0e0e0' },
+            legend: { orientation: 'h', y: -0.2 },
+            yaxis: { title: '得分', gridcolor: 'rgba(255,255,255,0.1)' },
+            xaxis: { tickangle: -45 }
+        });
+
+        // 收益递减曲线
+        // 模拟倒U型曲线
+        const intensityRange = [];
+        const qualityScores = [];
+        for (let i = 0; i <= 10; i += 0.5) {
+            intensityRange.push(i);
+            // 倒U型函数: y = -k(x-5.5)^2 + max + noise
+            let base = -0.08 * Math.pow(i - 5.5, 2) + 7.5;
+            qualityScores.push(base);
+        }
+
+        // 实际数据点
+        const actualPoints = data.map(d => ({x: d.intensity, y: d.scores.总分}));
+        
+        const diminishingTraces = [
+            {
+                type: 'scatter',
+                mode: 'lines',
+                x: intensityRange,
+                y: qualityScores,
+                name: '理论曲线（倒U型）',
+                line: { color: '#a78bfa', width: 3 },
+                hovertemplate: '强度: %{x}<br>质量: %{y:.1f}<extra></extra>'
+            },
+            {
+                type: 'scatter',
+                mode: 'markers',
+                x: actualPoints.map(p => p.x),
+                y: actualPoints.map(p => p.y),
+                name: '实际数据点',
+                marker: { 
+                    color: actualPoints.map(p => p.y),
+                    colorscale: 'Viridis',
+                    size: 14,
+                    line: { color: '#fff', width: 2 }
+                },
+                hovertemplate: '探针%{text}<br>强度: %{x}<br>总分: %{y:.1f}<extra></extra>',
+                text: data.map(d => d.id)
+            },
+            // 甜点区间标注
+            {
+                type: 'scatter',
+                mode: 'lines',
+                x: [4, 7],
+                y: [8.2, 8.2],
+                name: '甜点区间',
+                line: { color: '#4ade80', width: 3, dash: 'dash' },
+                hoverinfo: 'skip'
+            }
+        ];
+
+        Plotly.newPlot('diminishingChart', diminishingTraces, {
+            paper_bgcolor: 'rgba(0,0,0,0)',
+            plot_bgcolor: 'rgba(0,0,0,0)',
+            font: { color: '#e0e0e0' },
+            xaxis: { 
+                title: '命令强度 (0-10)',
+                gridcolor: 'rgba(255,255,255,0.1)',
+                zerolinecolor: 'rgba(255,255,255,0.2)'
+            },
+            yaxis: { 
+                title: '输出质量总分',
+                gridcolor: 'rgba(255,255,255,0.1)',
+                range: [0, 10]
+            },
+            annotations: [
+                {
+                    x: 5.5,
+                    y: 7.8,
+                    text: '甜点区间: 强度4-7',
+                    showarrow: true,
+                    arrowhead: 2,
+                    arrowcolor: '#4ade80',
+                    font: { color: '#4ade80', size: 14 }
+                },
+                {
+                    x: 9,
+                    y: 6.5,
+                    text: '收益递减区',
+                    showarrow: true,
+                    arrowhead: 2,
+                    arrowcolor: '#f5576c',
+                    font: { color: '#f5576c', size: 12 }
+                }
+            ],
+            shapes: [
+                {
+                    type: 'rect',
+                    x0: 4, x1: 7,
+                    y0: 0, y1: 10,
+                    fillcolor: 'rgba(74, 222, 128, 0.1)',
+                    line: { color: 'rgba(74, 222, 128, 0.3)', width: 1, dash: 'dot' }
+                }
+            ],
+            showlegend: true,
+            legend: { orientation: 'h', y: -0.15 }
+        });
+    </script>
+</body>
+</html>

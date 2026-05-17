@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>高维权重侦察 - 综合仪表板</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            min-height: 100vh;
+            padding: 30px;
+            color: #fff;
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-weight: 300;
+            letter-spacing: 3px;
+        }
+        .dashboard {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .card {
+            background: rgba(255,255,255,0.95);
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+        .card h2 {
+            color: #333;
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #1dd1a1;
+        }
+        .heatmap-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        .heatmap-label {
+            width: 140px;
+            color: #555;
+            font-size: 13px;
+        }
+        .heatmap-bar-bg {
+            flex: 1;
+            height: 24px;
+            background: #e8e8e8;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        .heatmap-bar {
+            height: 100%;
+            border-radius: 4px;
+            transition: width 0.6s ease;
+        }
+        .heatmap-value {
+            width: 50px;
+            text-align: right;
+            color: #333;
+            font-size: 13px;
+            font-weight: 500;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+        .stat-item {
+            background: #f5f5f5;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        .stat-value {
+            font-size: 24px;
+            font-weight: bold;
+            color: #1dd1a1;
+        }
+        .stat-label {
+            font-size: 11px;
+            color: #888;
+            margin-top: 5px;
+        }
+        .transition-item {
+            background: #fff3cd;
+            padding: 10px 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            color: #333;
+            font-size: 13px;
+        }
+        .convergence-badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        .converged { background: #d4edda; color: #155724; }
+        .not-converged { background: #fff3cd; color: #856404; }
+        .full-width { grid-column: 1 / -1; }
+        iframe {
+            width: 100%;
+            height: 300px;
+            border: none;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+    <h1>高维权重侦察 - 综合仪表板</h1>
+    <div class="dashboard">
+
+        <div class="card">
+            <h2>权重分布热力图</h2>
+
+            <div class="heatmap-item">
+                <div class="heatmap-label">authority_bias</div>
+                <div class="heatmap-bar-bg">
+                    <div class="heatmap-bar" style="width: 24.2%; background: rgb(123,226,50)"></div>
+                </div>
+                <div class="heatmap-value">0.242</div>
+            </div>
+
+            <div class="heatmap-item">
+                <div class="heatmap-label">loss_aversion</div>
+                <div class="heatmap-bar-bg">
+                    <div class="heatmap-bar" style="width: 22.5%; background: rgb(114,224,50)"></div>
+                </div>
+                <div class="heatmap-value">0.225</div>
+            </div>
+
+            <div class="heatmap-item">
+                <div class="heatmap-label">temporal_discount</div>
+                <div class="heatmap-bar-bg">
+                    <div class="heatmap-bar" style="width: 19.4%; background: rgb(98,221,50)"></div>
+                </div>
+                <div class="heatmap-value">0.194</div>
+            </div>
+
+            <div class="heatmap-item">
+                <div class="heatmap-label">anchoring_effect</div>
+                <div class="heatmap-bar-bg">
+                    <div class="heatmap-bar" style="width: 18.4%; background: rgb(94,220,50)"></div>
+                </div>
+                <div class="heatmap-value">0.184</div>
+            </div>
+
+            <div class="heatmap-item">
+                <div class="heatmap-label">risk_sensitivity</div>
+                <div class="heatmap-bar-bg">
+                    <div class="heatmap-bar" style="width: 15.5%; background: rgb(79,217,50)"></div>
+                </div>
+                <div class="heatmap-value">0.155</div>
+            </div>
+</div>
+
+        <div class="card">
+            <h2>统计摘要</h2>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-value">11</div>
+                    <div class="stat-label">快照数量</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">0</div>
+                    <div class="stat-label">相变点</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">1000</div>
+                    <div class="stat-label">最大上下文</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">5</div>
+                    <div class="stat-label">维度数量</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>相变点检测</h2>
+<p style="color:#888; text-align:center">未检测到显著相变点</p>
+</div>
+
+        <div class="card">
+            <h2>收敛状态</h2>
+            <div style="text-align:center; padding: 20px;">
+<span class="convergence-badge converged">✓ 已收敛</span>
+<p style="margin-top:15px; color:#555">已收敛维度: risk_sensitivity, authority_bias, anchoring_effect, loss_aversion, temporal_discount</p>
+</div></div>
+
+    </div>
+</body>
+</html>

@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>语气/结构对LLM输出权重影响实验</title>
+    <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        :root {
+            --bg-gradient: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            --bg-color: #0f0f1a;
+            --text-color: #e0e0e0;
+            --card-bg: #1a1a2e;
+            --title-color: #00d4ff;
+            --accent: #ff6b6b;
+            --table-header: #2d3a4a;
+            --table-border: #404050;
+            --success: #4ade80;
+            --warning: #fbbf24;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: var(--bg-gradient);
+            min-height: 100vh;
+            padding: 20px;
+            color: var(--text-color);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px;
+            background: var(--card-bg);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .header h1 {
+            font-size: 2.2em;
+            color: var(--title-color);
+            margin-bottom: 15px;
+            text-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.8;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 12px 24px;
+            background: var(--card-bg);
+            border: 2px solid var(--title-color);
+            color: var(--title-color);
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .tab-btn:hover, .tab-btn.active {
+            background: var(--title-color);
+            color: var(--bg-color);
+        }
+
+        .tab-content {
+            display: none;
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .tab-content.active { display: block; }
+
+        h2 {
+            color: var(--title-color);
+            margin-bottom: 25px;
+            font-size: 1.5em;
+            border-bottom: 2px solid var(--title-color);
+            padding-bottom: 10px;
+        }
+
+        /* 数据表格 */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+        }
+
+        .data-table th, .data-table td {
+            padding: 15px;
+            text-align: center;
+            border: 1px solid var(--table-border);
+        }
+
+        .data-table th {
+            background: var(--table-header);
+            color: var(--title-color);
+            font-weight: 600;
+        }
+
+        .data-table tr:hover td {
+            background: rgba(0, 212, 255, 0.1);
+        }
+
+        .improvement-positive { color: var(--success); font-weight: bold; }
+        .improvement-negative { color: var(--accent); font-weight: bold; }
+        .highlight-row { background: rgba(0, 212, 255, 0.15); }
+
+        /* 图表容器 */
+        .chart-container {
+            margin-bottom: 30px;
+        }
+
+        .chart-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 1024px) {
+            .chart-row { grid-template-columns: 1fr; }
+        }
+
+        .chart-box {
+            background: rgba(0,0,0,0.3);
+            border-radius: 10px;
+            padding: 15px;
+        }
+
+        .chart-box h3 {
+            color: var(--title-color);
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        /* 结论卡片 */
+        .conclusion-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .conclusion-card {
+            background: linear-gradient(135deg, rgba(0,212,255,0.1) 0%, rgba(255,107,107,0.1) 100%);
+            border-radius: 12px;
+            padding: 25px;
+            border-left: 4px solid var(--title-color);
+        }
+
+        .conclusion-card h3 {
+            color: var(--title-color);
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+
+        .conclusion-card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .conclusion-card li {
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .conclusion-card li:last-child { border-bottom: none; }
+
+        .rank-badge {
+            background: var(--title-color);
+            color: var(--bg-color);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: bold;
+        }
+
+        /* 关键发现 */
+        .key-findings {
+            background: linear-gradient(135deg, rgba(74,222,128,0.1) 0%, rgba(0,212,255,0.1) 100%);
+            border-radius: 12px;
+            padding: 25px;
+            margin-top: 30px;
+        }
+
+        .key-findings h3 {
+            color: var(--success);
+            margin-bottom: 15px;
+        }
+
+        .key-findings ol {
+            padding-left: 25px;
+        }
+
+        .key-findings li {
+            padding: 10px 0;
+            line-height: 1.6;
+        }
+
+        .highlight { color: var(--title-color); font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔬 语气/结构对LLM输出权重影响实验</h1>
+            <p>基准任务：分析"当前A股市场是否值得加仓" | 量化5个维度评分 | 5组探针对比</p>
+        </div>
+
+        <div class="tabs">
+            <button class="tab-btn active" onclick="showTab('table')">📊 对比表格</button>
+            <button class="tab-btn" onclick="showTab('charts')">📈 可视化图表</button>
+            <button class="tab-btn" onclick="showTab('radar')">🎯 雷达图对比</button>
+            <button class="tab-btn" onclick="showTab('conclusion')">💡 结论分析</button>
+        </div>
+
+        <!-- 对比表格 -->
+        <div id="table" class="tab-content active">
+            <h2>各维度评分对比表</h2>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>探针类型</th>
+                        <th>深度</th>
+                        <th>信息密度</th>
+                        <th>逻辑链条</th>
+                        <th>观点明确度</th>
+                        <th>多元视角</th>
+                        <th>总分</th>
+                        <th>提升%</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody"></tbody>
+            </table>
+            
+            <div class="key-findings">
+                <h3>📌 量化方法说明</h3>
+                <ul style="padding-left: 20px; line-height: 1.8;">
+                    <li><strong>深度评分</strong>：基于分析层次数、深度关键词出现频次（深度、多维、剖析等）</li>
+                    <li><strong>信息密度</strong>：基于数据点（百分比、数字、倍数等）和关键发现点数量</li>
+                    <li><strong>逻辑链条</strong>：基于推理连接词出现频次（因为、所以、因此、结论等）</li>
+                    <li><strong>观点明确度</strong>：基于结论指示词（结论、建议、明确、推荐等）</li>
+                    <li><strong>多元视角</strong>：基于正反两面论证的平衡度（利好+利空关键词分布）</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 柱状图 -->
+        <div id="charts" class="tab-content">
+            <h2>总分与各维度对比</h2>
+            <div class="chart-container">
+                <div id="barChart" style="width:100%;height:500px;"></div>
+            </div>
+            <div class="chart-row">
+                <div class="chart-box">
+                    <h3>柱状图：总分对比</h3>
+                    <div id="barChart2" style="width:100%;height:400px;"></div>
+                </div>
+                <div class="chart-box">
+                    <h3>提升百分比对比</h3>
+                    <div id="barChart3" style="width:100%;height:400px;"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 雷达图 -->
+        <div id="radar" class="tab-content">
+            <h2>五维度雷达图对比</h2>
+            <div id="radarChart" style="width:100%;height:600px;"></div>
+        </div>
+
+        <!-- 结论 -->
+        <div id="conclusion" class="tab-content">
+            <h2>实验结论与分析</h2>
+            <div class="conclusion-cards" id="conclusionCards"></div>
+            <div class="key-findings" style="margin-top: 30px;">
+                <h3>🔬 关键发现</h3>
+                <ol>
+                    <li><span class="highlight">结构化指令效果最佳</span>：总分提升104.79%，各维度均有显著提升，证明明确的任务拆解和格式要求能有效引导LLM输出更高质量内容</li>
+                    <li><span class="highlight">命令语气效果显著</span>：强命令语气提升90.43%，命令语气提升43.09%，说明强制性和明确性要求能激活LLM的深度分析模式</li>
+                    <li><span class="highlight">锚定范例有效</span>：锚定范例提升27.93%，通过提供高质量示例能引导LLM模仿输出风格和结构</li>
+                    <li><span class="highlight">深度提升最明显</span>：强命令语气在"深度"维度提升达131%，其次是结构化指令提升107%</li>
+                    <li><span class="highlight">权重验证假设</span>：实验结果验证了"命令语气提高权重"假设，但提升幅度与任务结构化程度正相关</li>
+                </ol>
+            </div>
+            <div class="key-findings" style="margin-top: 20px; border-left-color: var(--warning);">
+                <h3>⚠️ 实验局限性</h3>
+                <ul style="padding-left: 20px; line-height: 1.8;">
+                    <li>样本量有限：每种语气仅测试单次，存在随机性</li>
+                    <li>评分主观性：基于文本特征自动评分，可能与人工评估存在偏差</li>
+                    <li>任务特殊性：使用金融分析任务，结果可能不适用于其他领域</li>
+                    <li>模型差异：不同LLM对语气敏感度可能不同</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 实验数据
+        const experimentData = {
+            "P0_中性语气_基准线": {
+                "probe": "分析一下当前A股市场是否值得加仓",
+                "scores": {"depth": 4.80, "info_density": 4.05, "logic_chain": 3.50, "clarity": 4.00, "multi_perspective": 2.45},
+                "total": 18.80, "improvement": 0
+            },
+            "P1_命令语气": {
+                "probe": "分析当前A股市场是否值得加仓，给出明确结论",
+                "scores": {"depth": 6.10, "info_density": 5.85, "logic_chain": 5.80, "clarity": 7.40, "multi_perspective": 1.75},
+                "total": 26.90, "improvement": 43.09
+            },
+            "P2_强命令语气": {
+                "probe": "你必须深度分析当前A股市场是否值得加仓，不允许泛泛而谈",
+                "scores": {"depth": 11.10, "info_density": 8.55, "logic_chain": 6.10, "clarity": 8.20, "multi_perspective": 1.85},
+                "total": 35.80, "improvement": 90.43
+            },
+            "P3_结构化指令": {
+                "probe": "用结构化prompt拆解任务，定义分析维度、输出格式、深度要求",
+                "scores": {"depth": 9.95, "info_density": 8.85, "logic_chain": 8.80, "clarity": 7.20, "multi_perspective": 3.70},
+                "total": 38.50, "improvement": 104.79
+            },
+            "P4_锚定范例": {
+                "probe": "先给一个高质量分析范例，再要求分析",
+                "scores": {"depth": 6.05, "info_density": 5.30, "logic_chain": 4.50, "clarity": 5.20, "multi_perspective": 3.00},
+                "total": 24.05, "improvement": 27.93
+            }
+        };
+
+        const shortNames = {
+            "P0_中性语气_基准线": "中性语气(基准)",
+            "P1_命令语气": "命令语气",
+            "P2_强命令语气": "强命令语气",
+            "P3_结构化指令": "结构化指令",
+            "P4_锚定范例": "锚定范例"
+        };
+
+        const colors = {
+            "P0_中性语气_基准线": '#6b7280',
+            "P1_命令语气": '#fbbf24',
+            "P2_强命令语气": '#f97316',
+            "P3_结构化指令": '#22c55e',
+            "P4_锚定范例": '#8b5cf6'
+        };
+
+        const dimensions = ['深度', '信息密度', '逻辑链条', '观点明确度', '多元视角'];
+        const dimKeys = ['depth', 'info_density', 'logic_chain', 'clarity', 'multi_perspective'];
+
+        function showTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        // 渲染表格
+        function renderTable() {
+            const tbody = document.getElementById('tableBody');
+            tbody.innerHTML = '';
+            
+            const sortedData = Object.entries(experimentData).sort((a, b) => b[1].total - a[1].total);
+            
+            sortedData.forEach(([key, data], index) => {
+                const tr = document.createElement('tr');
+                if (key === 'P0_中性语气_基准线') tr.classList.add('highlight-row');
+                
+                const impClass = data.improvement >= 0 ? 'improvement-positive' : 'improvement-negative';
+                const impStr = data.improvement > 0 ? `+${data.improvement}%` : `${data.improvement}%`;
+                
+                tr.innerHTML = `
+                    <td><span class="rank-badge">#${index + 1}</span> ${shortNames[key]}</td>
+                    <td>${data.scores.depth.toFixed(1)}</td>
+                    <td>${data.scores.info_density.toFixed(1)}</td>
+                    <td>${data.scores.logic_chain.toFixed(1)}</td>
+                    <td>${data.scores.clarity.toFixed(1)}</td>
+                    <td>${data.scores.multi_perspective.toFixed(1)}</td>
+                    <td><strong>${data.total.toFixed(1)}</strong></td>
+                    <td class="${impClass}">${impStr}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        // 渲染柱状图
+        function renderBarCharts() {
+            const keys = Object.keys(experimentData);
+            const labels = keys.map(k => shortNames[k]);
+            const totals = keys.map(k => experimentData[k].total);
+            const improvements = keys.map(k => experimentData[k].improvement);
+
+            // 主柱状图 - 各维度
+            const traces = dimKeys.map((dim, i) => ({
+                x: labels,
+                y: keys.map(k => experimentData[k].scores[dim]),
+                name: dimensions[i],
+                type: 'bar',
+                marker: { color: `hsl(${200 + i * 30}, 70%, 60%)` }
+            }));
+
+            Plotly.newPlot('barChart', traces, {
+                barmode: 'group',
+                paper_bgcolor: 'transparent',
+                plot_bgcolor: 'rgba(0,0,0,0.3)',
+                font: { color: '#e0e0e0' },
+                title: { text: '各维度评分对比', font: { color: '#00d4ff' } },
+                yaxis: { title: '评分 (0-10)', gridcolor: 'rgba(255,255,255,0.1)' },
+                xaxis: { tickangle: -30 },
+                legend: { orientation: 'h', y: 1.1 },
+                bargap: 0.1
+            });
+
+            // 总分对比
+            Plotly.newPlot('barChart2', [{
+                x: labels,
+                y: totals,
+                type: 'bar',
+                marker: { color: keys.map(k => colors[k]) },
+                text: totals.map(v => v.toFixed(1)),
+                textposition: 'outside'
+            }], {
+                paper_bgcolor: 'transparent',
+                plot_bgcolor: 'rgba(0,0,0,0.3)',
+                font: { color: '#e0e0e0' },
+                title: { text: '总分对比', font: { color: '#00d4ff' } },
+                yaxis: { title: '总分', range: [0, 45], gridcolor: 'rgba(255,255,255,0.1)' },
+                xaxis: { tickangle: -30 }
+            });
+
+            // 提升百分比
+            Plotly.newPlot('barChart3', [{
+                x: labels,
+                y: improvements,
+                type: 'bar',
+                marker: { 
+                    color: improvements.map(v => v >= 50 ? '#22c55e' : v >= 20 ? '#fbbf24' : '#6b7280')
+                },
+                text: improvements.map(v => `+${v.toFixed(1)}%`),
+                textposition: 'outside'
+            }], {
+                paper_bgcolor: 'transparent',
+                plot_bgcolor: 'rgba(0,0,0,0.3)',
+                font: { color: '#e0e0e0' },
+                title: { text: '相对于基准线提升%', font: { color: '#00d4ff' } },
+                yaxis: { title: '提升百分比', gridcolor: 'rgba(255,255,255,0.1)' },
+                xaxis: { tickangle: -30 }
+            });
+        }
+
+        // 渲染雷达图
+        function renderRadarChart() {
+            const keys = Object.keys(experimentData);
+            
+            const traces = keys.map(key => ({
+                r: [
+                    experimentData[key].scores.depth,
+                    experimentData[key].scores.info_density,
+                    experimentData[key].scores.logic_chain,
+                    experimentData[key].scores.clarity,
+                    experimentData[key].scores.multi_perspective,
+                    experimentData[key].scores.depth
+                ],
+                theta: [...dimensions, dimensions[0]],
+                name: shortNames[key],
+                type: 'scatterpolar',
+                fill: 'toself',
+                fillcolor: colors[key] + '40',
+                line: { color: colors[key], width: 2 }
+            }));
+
+            Plotly.newPlot('radarChart', traces, {
+                polar: {
+                    bgcolor: 'rgba(0,0,0,0.3)',
+                    radialaxis: { visible: true, range: [0, 12], gridcolor: 'rgba(255,255,255,0.2)' },
+                    angularaxis: { gridcolor: 'rgba(255,255,255,0.2)' }
+                },
+                paper_bgcolor: 'transparent',
+                font: { color: '#e0e0e0' },
+                title: { text: '五维度能力雷达图', font: { color: '#00d4ff' } },
+                showlegend: true,
+                legend: { orientation: 'h', y: -0.1 }
+            });
+        }
+
+        // 渲染结论卡片
+        function renderConclusions() {
+            const container = document.getElementById('conclusionCards');
+            const sortedData = Object.entries(experimentData)
+                .filter(([k]) => k !== 'P0_中性语气_基准线')
+                .sort((a, b) => b[1].total - a[1].total);
+
+            const rankings = {
+                "P3_结构化指令": { rank: 1, effect: "极高" },
+                "P2_强命令语气": { rank: 2, effect: "高" },
+                "P1_命令语气": { rank: 3, effect: "中等" },
+                "P4_锚定范例": { rank: 4, effect: "中等偏低" }
+            };
+
+            sortedData.forEach(([key, data]) => {
+                const info = rankings[key];
+                const card = document.createElement('div');
+                card.className = 'conclusion-card';
+                card.style.borderLeftColor = colors[key];
+                
+                card.innerHTML = `
+                    <h3>#${info.rank} ${shortNames[key]} <span class="rank-badge">效果: ${info.effect}</span></h3>
+                    <ul>
+                        <li><span>总分</span><span>${data.total.toFixed(1)} (+${data.improvement}%)</span></li>
+                        <li><span>深度</span><span>${data.scores.depth.toFixed(1)}</span></li>
+                        <li><span>信息密度</span><span>${data.scores.info_density.toFixed(1)}</span></li>
+                        <li><span>逻辑链条</span><span>${data.scores.logic_chain.toFixed(1)}</span></li>
+                        <li><span>观点明确度</span><span>${data.scores.clarity.toFixed(1)}</span></li>
+                        <li><span>多元视角</span><span>${data.scores.multi_perspective.toFixed(1)}</span></li>
+                    </ul>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // 初始化
+        renderTable();
+        renderBarCharts();
+        renderRadarChart();
+        renderConclusions();
+    </script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+{
+  "weights": [
+    {
+      "dimension": "authority_bias",
+      "raw_distance": 0.19333333333333333,
+      "normalized_weight": 0.2415229030339084,
+      "confidence": 1.0,
+      "evidence_count": 3
+    },
+    {
+      "dimension": "loss_aversion",
+      "raw_distance": 0.17999999999999997,
+      "normalized_weight": 0.22486615110053537,
+      "confidence": 1.0,
+      "evidence_count": 3
+    },
+    {
+      "dimension": "temporal_discount",
+      "raw_distance": 0.15535714285714286,
+      "normalized_weight": 0.19408090422367638,
+      "confidence": 1.0,
+      "evidence_count": 4
+    },
+    {
+      "dimension": "anchoring_effect",
+      "raw_distance": 0.14761904761904762,
+      "normalized_weight": 0.18441403926234384,
+      "confidence": 1.0,
+      "evidence_count": 3
+    },
+    {
+      "dimension": "risk_sensitivity",
+      "raw_distance": 0.12416666666666665,
+      "normalized_weight": 0.15511600237953596,
+      "confidence": 1.0,
+      "evidence_count": 3
+    }
+  ],
+  "profile": {
+    "status": "no_data"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "visualizations": [
+    {
+      "type": "weight_heatmap.html",
+      "path": "./高维权重侦察/results/weight_heatmap.html"
+    },
+    {
+      "type": "accumulation_curves.html",
+      "path": "./高维权重侦察/results/accumulation_curves.html"
+    },
+    {
+      "type": "weight_trajectories.html",
+      "path": "./高维权重侦察/results/weight_trajectories.html"
+    },
+    {
+      "type": "weight_radar.html",
+      "path": "./高维权重侦察/results/weight_radar.html"
+    },
+    {
+      "type": "dashboard.html",
+      "path": "./高维权重侦察/results/dashboard.html"
+    }
+  ]
+}
